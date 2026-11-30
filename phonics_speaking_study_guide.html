@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🩵 สรุปทบทวนสอบเก็บคะแนน: Phonics (ow, oi, ear) & Listening & Speaking ป.2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --secondary: #db2777;
+      --accent: #f59e0b;
+      --bg-page: #f0f9ff;
+      --card-bg: #ffffff;
+      --text-dark: #1e293b;
+      --border-color: #bae6fd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fdf2f8 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    .header {
+      background: linear-gradient(135deg, #0284c7 0%, #db2777 100%);
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.25);
+      position: relative;
+    }
+    .header h1 {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn:hover {
+      background: white;
+      color: #0284c7;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .nav-btn.gold {
+      background: #f59e0b;
+      color: #78350f;
+      border: none;
+    }
+    .nav-btn.gold:hover {
+      background: #d97706;
+      color: white;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 35px 0 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 3px solid #bae6fd;
+      padding-bottom: 8px;
+    }
+    .section-title.pink {
+      color: #be185d;
+      border-bottom-color: #fbcfe8;
+    }
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      border: 1px solid #e0f2fe;
+    }
+    .phonics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .phonics-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 2px solid #e0f2fe;
+      padding: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .phonics-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(2, 132, 199, 0.12);
+    }
+    .phonics-card.ow { border-color: #fed7aa; background: #fffaf5; }
+    .phonics-card.oi { border-color: #bae6fd; background: #f0f9ff; }
+    .phonics-card.ear { border-color: #ddd6fe; background: #faf5ff; }
+    
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .badge.ow { background: #ffedd5; color: #c2410c; }
+    .badge.oi { background: #e0f2fe; color: #0369a1; }
+    .badge.ear { background: #ede9fe; color: #6d28d9; }
+
+    .word-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border: 1px solid #e2e8f0;
+    }
+    .word-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .word-ipa {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-left: 6px;
+    }
+    .word-mean {
+      font-size: 0.95rem;
+      color: #334155;
+      font-weight: 500;
+    }
+    .sound-btn {
+      background: #e0f2fe;
+      border: none;
+      color: #0284c7;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+    }
+    .sound-btn:hover {
+      background: #0284c7;
+      color: white;
+      transform: scale(1.1);
+    }
+    .tip-box {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+      margin-top: 15px;
+      font-size: 0.95rem;
+    }
+    .story-card {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      border: 2px solid #fbcfe8;
+      box-shadow: 0 6px 18px rgba(219, 39, 119, 0.06);
+    }
+    .story-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .story-title {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #be185d;
+    }
+    .story-text {
+      background: #fff1f2;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 1.15rem;
+      color: #881337;
+      font-family: 'Fredoka', sans-serif;
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+    .qa-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .qa-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 12px 16px;
+      border-left: 4px solid #0284c7;
+    }
+    .qa-q {
+      font-weight: 700;
+      color: #0369a1;
+      margin-bottom: 4px;
+    }
+    .qa-a {
+      color: #047857;
+      font-weight: 600;
+    }
+    .qa-exp {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* Print styling */
+    @media print {
+      body { background: white; color: black; padding: 0; }
+      .header { background: none; color: black; box-shadow: none; padding: 15px 0; border-bottom: 2px solid #000; }
+      .nav-bar, .sound-btn { display: none !important; }
+      .card, .story-card, .phonics-card { box-shadow: none !important; border: 1px solid #ccc !important; page-break-inside: avoid; }
+      .story-text { background: #f5f5f5 !important; color: black !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>🩵 Phonics & Speaking Study Guide 🩷</h1>
+    <p>สรุปทบทวนบทเรียนสำหรับสอบเก็บคะแนน ป.2 (สาธิต มศว ประสานมิตร)</p>
+    <div class="nav-bar">
+      <a href="index.html" class="nav-btn">🏠 หน้าหลัก Hub รวมทุกวิชา</a>
+      <a href="phonics_speaking_quest.html" class="nav-btn gold">⚔️ ตะลุยทำแบบทดสอบ 90 ข้อ (Game Quest)</a>
+      <a href="javascript:window.print()" class="nav-btn">🖨️ ปรินต์ใบสรุป / บันทึก PDF</a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ================= PART 1: PHONICS ================= -->
+    <div class="section-title">🩵 ส่วนที่ 1: ติวเข้ม Phonics สระ 3 กลุ่ม (ow, oi, ear)</div>
+    
+    <div class="phonics-grid">
+      
+      <!-- ow card -->
+      <div class="phonics-card ow">
+        <span class="badge ow">1. สระ ow [ออกเสียง "อาว" /aʊ/]</span>
+        <p style="font-size: 0.9rem; color: #475569; margin-bottom: 12px;">ริมฝีปากอ้ากว้างแล้วห่อเล็กลงเหมือนเสียง "อาว"</p>
+        
+        <div class="word-item">
+          <div>
+            <span class="word-text">owl</span> <span class="word-ipa">/aʊl/</span>
+            <div class="word-mean">🦉 นกฮูก (สัตว์หากินกลางคืน)</div>
+          </div>
+          <button class="sound-btn" onclick="speakText('owl')">🔊</button>
+        </div>
+
+        <div class="word-item">
+          <div>
+            <span class="word-text">brown</span> <span class="word-ipa">/braʊn/</span>
+            <div class="word-mean">🟫 สีน้ำตาล</div>
+          </div>
+          <button class="sound-btn" onclick="speakText('brown')">🔊</button>
+        </div>
+
+        <div class="word-item">
+          <div>
+            <span class="word-text">town</span> <span class="word-ipa">/taʊn/</span>
+            <div class="word-mean">🏘️ เมือง / ตัวเมืองชุมชน</div>
+          </div>
+          <button class="sound-btn" onclick="speakText('town')">🔊</button>
+        </div>
+
+        <div class="tip-box">
+          💡 <strong>จำง่ายๆ คล้องจอง:</strong><br>
+          "A <strong>brown</strong> <strong>owl</strong> flies over the <strong>town</strong>."<br>
+          <button class="sound-btn" style="margin-top:6px; width:30px; height:30px; font-size:0.9rem;" onclick="speakText('A brown owl flies over the town.')">🔊 ฟังประโยค</button><br>
+          ⚠️ <em>ข้อควรระวัง:</em> คำว่า <u>snow</u>, <u>slow</u> สะกดด้วย ow แต่ออกเสียงสระ "โอ" /oʊ/ อย่าสับสนกับเสียง "อาว" นะครับ!
+        </div>
+      </div>
+
+      <!-- oi card -->
+      <div class="phonics-card oi">
+        <span class="badge oi">2. สระ oi [ออกเสียง "ออย" /ɔɪ/]</span>
+        <p style="font-size: 0.9rem; color: #475569; margin-bottom: 12px;">สระ oi มักจะอยู่ <strong>ตรงกลางคำ</strong> เสมอ</p>
+        
+        <div class="word-item">
+          <div>
+            <span class="word-text">coin</span> <span class="word-ipa">/kɔɪn/</span>
+            <div class="word-mean">🪙 เหรียญเงิน / เงินเหรียญ</div>
+          </div>
+          <button class="sound-btn" onclick="speakText('coin')">🔊</button>
+        </div>
+
+        <div class="word-item">
+          <div>
+            <span class="word-text">boil</span> <span class="word-ipa">/bɔɪl/</span>
+            <div class="word-mean">🍲 ต้มน้ำ / เดือดผุดๆ</div>
+          </div>
+          <button class="sound-btn" onclick="speakText('boil')">🔊</button>
+        </div>
+
+        <div class="word-item">
+          <div>
+            <span class="word-text">avoid</span> <span class="word-ipa">/əˈvɔɪd/</span>
+            <div class="word-mean">🚫 หลีกเลี่ยง / ไม่เข้าใกล้</div>
+          </div>
+          <button class="sound-btn" onclick="speakText('avoid')">🔊</button>
+        </div>
+
+        <div class="tip-box">
+          💡 <strong>จำง่ายๆ คล้องจอง:</strong><br>
+          "<strong>Avoid</strong> touching the hot pot when you <strong>boil</strong> water with a gold <strong>coin</strong>!"<br>
+          <button class="sound-btn" style="margin-top:6px; width:30px; height:30px; font-size:0.9rem;" onclick="speakText('Avoid touching the hot pot when you boil water with a gold coin!')">🔊 ฟังประโยค</button><br>
+          🌟 <em>คำคล้องจองเพิ่มเติม:</em> soil (ดิน), oil (น้ำมัน), point (จุด/ชี้)
+        </div>
+      </div>
+
+      <!-- ear card -->
+      <div class="phonics-card ear">
+        <span class="badge ear">3. สระ ear [ออกเสียง "เอียร" /ɪər/]</span>
+        <p style="font-size: 0.9rem; color: #475569; margin-bottom: 12px;">ลากเสียงเอียร์ยาวๆ โดยมีปลายลิ้นแตะเพดานเบาๆ</p>
+        
+        <div class="word-item">
+          <div>
+            <span class="word-text">hear</span> <span class="word-ipa">/hɪər/</span>
+            <div class="word-mean">👂 ได้ยิน / ฟัง (ใช้อวัยวะหู)</div>
+          </div>
+          <button class="sound-btn" onclick="speakText('hear')">🔊</button>
+        </div>
+
+        <div class="word-item">
+          <div>
+            <span class="word-text">year</span> <span class="word-ipa">/jɪər/</span>
+            <div class="word-mean">📅 ปี (เช่น New Year, eight years old)</div>
+          </div>
+          <button class="sound-btn" onclick="speakText('year')">🔊</button>
+        </div>
+
+        <div class="word-item">
+          <div>
+            <span class="word-text">appear</span> <span class="word-ipa">/əˈpɪər/</span>
+            <div class="word-mean">✨ ปรากฏตัว / โผล่มาให้เห็น</div>
+          </div>
+          <button class="sound-btn" onclick="speakText('appear')">🔊</button>
+        </div>
+
+        <div class="tip-box">
+          💡 <strong>จำง่ายๆ คล้องจอง:</strong><br>
+          "I can <strong>hear</strong> music! Every <strong>year</strong>, magic stars <strong>appear</strong>."<br>
+          <button class="sound-btn" style="margin-top:6px; width:30px; height:30px; font-size:0.9rem;" onclick="speakText('I can hear music! Every year, magic stars appear.')">🔊 ฟังประโยค</button><br>
+          🌟 <em>คำคล้องจองเพิ่มเติม:</em> near (ใกล้), clear (ชัดเจน), dear (ที่รัก)
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= PART 2: LISTENING & SPEAKING ================= -->
+    <div class="section-title pink">🩷 ส่วนที่ 2: ภาษาอังกฤษสื่อสาร (Listening & Speaking Short Stories)</div>
+    
+    <div class="card" style="border-left: 6px solid #db2777;">
+      <h3 style="color: #be185d; margin-bottom: 8px;">🎯 เทคนิค 5W 1H สำหรับจับใจความและตอบคำถามให้อาจารย์ประทับใจ:</h3>
+      <ul style="padding-left: 20px; font-size: 1rem; color: #334155; line-height: 1.8;">
+        <li><strong>Who (ใคร):</strong> ฟังหา <em>ชื่อคน หรือ ชื่อสัตว์</em> เช่น Tim, Mom, Leo, the owl, the puppy</li>
+        <li><strong>Where (ที่ไหน):</strong> ฟังหา <em>สถานที่</em> เช่น in the kitchen, in town, at the park, at school</li>
+        <li><strong>What (อะไร/ทำอะไร):</strong> ฟังหา <em>การกระทำหรือสิ่งของ</em> เช่น boils water, buys buns, taps the hat</li>
+        <li><strong>What color (สีอะไร):</strong> ฟังหา <em>คำบอกสี</em> เช่น brown, yellow, black, white</li>
+        <li><strong>How many (เท่าไหร่):</strong> ฟังหา <em>ตัวเลขจำนวน</em> เช่น two rabbits, three coins, eight years old</li>
+        <li><strong>Why (ทำไม):</strong> ฟังหา <em>เหตุผล</em> มักตอบขึ้นต้นด้วย <u>"Because..."</u> เช่น "Because it is hot."</li>
+      </ul>
+      <p style="margin-top: 10px; font-weight: 600; color: #0369a1;">
+        ✨ <em>เคล็ดลับระดับสาธิตฯ:</em> ตอบได้ทั้งแบบสั้นตรงประเด็น (Direct Answer) หรือตอบเป็นประโยคสมบูรณ์ (Full Sentence) จะได้คะแนนเต็มแน่นอน!
+      </p>
+    </div>
+
+    <!-- 6 PRACTICE STORIES -->
+    <h3 style="font-size: 1.3rem; color: #475569; margin: 25px 0 15px 0;">📚 6 เรื่องสั้นจำลองสอบเก็บคะแนนจริง (Simulation Short Stories):</h3>
+
+    <!-- Story 1 -->
+    <div class="story-card">
+      <div class="story-header">
+        <span class="story-title">Story 1: Tim and His Shiny Coins 🪙</span>
+        <button class="sound-btn" onclick="speakText('Tim has three shiny coins. He walks to the bakery in town. He buys two brown buns.')">🔊 ฟังเรื่องสั้น</button>
+      </div>
+      <div class="story-text">
+        "Tim has three shiny coins. He walks to the bakery in town. He buys two brown buns."
+      </div>
+      <div class="qa-box">
+        <div class="qa-item">
+          <div class="qa-q">Q1: Who has three shiny coins?</div>
+          <div class="qa-a">👉 ตอบ: Tim (หรือ Tim has three shiny coins.)</div>
+          <div class="qa-exp">💡 จับคีย์เวิร์ด 'Who' = ถามหาชื่อคน</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q2: Where does Tim walk to?</div>
+          <div class="qa-a">👉 ตอบ: To the bakery in town (หรือ He walks to the bakery in town.)</div>
+          <div class="qa-exp">💡 จับคีย์เวิร์ด 'Where' = สถานที่คือร้านขนมปังในเมือง</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q3: How many buns does he buy?</div>
+          <div class="qa-a">👉 ตอบ: Two buns (หรือ He buys two brown buns.)</div>
+          <div class="qa-exp">💡 จับคีย์เวิร์ด 'How many' = จำนวน 2 ก้อน</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q4: What color are the buns?</div>
+          <div class="qa-a">👉 ตอบ: They are brown. (หรือ Brown)</div>
+          <div class="qa-exp">💡 จับคีย์เวิร์ด 'What color' = สีน้ำตาล</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story 2 -->
+    <div class="story-card">
+      <div class="story-header">
+        <span class="story-title">Story 2: The Brown Owl at Night 🦉</span>
+        <button class="sound-btn" onclick="speakText('A brown owl sits on a big branch. It has large yellow eyes. At night, it can hear a little mouse.')">🔊 ฟังเรื่องสั้น</button>
+      </div>
+      <div class="story-text">
+        "A brown owl sits on a big branch. It has large yellow eyes. At night, it can hear a little mouse."
+      </div>
+      <div class="qa-box">
+        <div class="qa-item">
+          <div class="qa-q">Q1: What animal sits on the branch?</div>
+          <div class="qa-a">👉 ตอบ: A brown owl.</div>
+          <div class="qa-exp">💡 นกฮูกสีน้ำตาล</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q2: What color are the owl's eyes?</div>
+          <div class="qa-a">👉 ตอบ: Yellow. (They are large and yellow.)</div>
+          <div class="qa-exp">💡 ดวงตาสีเหลืองโต</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q3: When does the owl hunt or listen?</div>
+          <div class="qa-a">👉 ตอบ: At night.</div>
+          <div class="qa-exp">💡 ในเวลากลางคืน</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q4: What can the owl hear?</div>
+          <div class="qa-a">👉 ตอบ: A little mouse. (It can hear a little mouse.)</div>
+          <div class="qa-exp">💡 มันได้ยินเสียงหนูตัวเล็ก</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story 3 -->
+    <div class="story-card">
+      <div class="story-header">
+        <span class="story-title">Story 3: Cooking Soup with Mom 🍲</span>
+        <button class="sound-btn" onclick="speakText('Mom is in the kitchen. She boils water in a pot. Ben helps wash carrots. They avoid touching the hot pot.')">🔊 ฟังเรื่องสั้น</button>
+      </div>
+      <div class="story-text">
+        "Mom is in the kitchen. She boils water in a pot. Ben helps wash carrots. They avoid touching the hot pot."
+      </div>
+      <div class="qa-box">
+        <div class="qa-item">
+          <div class="qa-q">Q1: Where is Mom?</div>
+          <div class="qa-a">👉 ตอบ: In the kitchen.</div>
+          <div class="qa-exp">💡 คุณแม่อยู่ในห้องครัว</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q2: What does Mom boil in a pot?</div>
+          <div class="qa-a">👉 ตอบ: Water. (She boils water in a pot.)</div>
+          <div class="qa-exp">💡 คุณแม่ต้มน้ำ</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q3: Who helps wash carrots?</div>
+          <div class="qa-a">👉 ตอบ: Ben. (Ben helps wash carrots.)</div>
+          <div class="qa-exp">💡 เบนช่วยล้างแครอท</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q4: Why do they avoid touching the pot?</div>
+          <div class="qa-a">👉 ตอบ: Because the pot is very hot!</div>
+          <div class="qa-exp">💡 เพราะหม้อร้อนมากจึงต้องหลีกเลี่ยงการจับ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story 4 -->
+    <div class="story-card">
+      <div class="story-header">
+        <span class="story-title">Story 4: Daisy's Birthday Present 🎁</span>
+        <button class="sound-btn" onclick="speakText('Today is Daisy's birthday. She is eight years old. Her dad gives her a brown teddy bear. Daisy is very happy.')">🔊 ฟังเรื่องสั้น</button>
+      </div>
+      <div class="story-text">
+        "Today is Daisy's birthday. She is eight years old. Her dad gives her a brown teddy bear. Daisy is very happy."
+      </div>
+      <div class="qa-box">
+        <div class="qa-item">
+          <div class="qa-q">Q1: How old is Daisy?</div>
+          <div class="qa-a">👉 ตอบ: She is eight years old.</div>
+          <div class="qa-exp">💡 อายุ 8 ขวบ (ใช้คำว่า years)</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q2: Who gives Daisy a present?</div>
+          <div class="qa-a">👉 ตอบ: Her dad.</div>
+          <div class="qa-exp">💡 คุณพ่อเป็นคนให้ของขวัญ</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q3: What present does Daisy get?</div>
+          <div class="qa-a">👉 ตอบ: A brown teddy bear.</div>
+          <div class="qa-exp">💡 ตุ๊กตาหมีสีน้ำตาล</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q4: How does Daisy feel?</div>
+          <div class="qa-a">👉 ตอบ: She is very happy!</div>
+          <div class="qa-exp">💡 มีความสุขมาก</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story 5 -->
+    <div class="story-card">
+      <div class="story-header">
+        <span class="story-title">Story 5: Leo the Magician 🎩</span>
+        <button class="sound-btn" onclick="speakText('Leo is a little magician. He taps his black hat three times. Suddenly, two white rabbits appear!')">🔊 ฟังเรื่องสั้น</button>
+      </div>
+      <div class="story-text">
+        "Leo is a little magician. He taps his black hat three times. Suddenly, two white rabbits appear!"
+      </div>
+      <div class="qa-box">
+        <div class="qa-item">
+          <div class="qa-q">Q1: What does Leo do?</div>
+          <div class="qa-a">👉 ตอบ: He is a magician.</div>
+          <div class="qa-exp">💡 ลีโอเป็นนักมายากล</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q2: How many times does he tap his hat?</div>
+          <div class="qa-a">👉 ตอบ: Three times.</div>
+          <div class="qa-exp">💡 เคาะหมวก 3 ครั้ง</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q3: What appears from the hat?</div>
+          <div class="qa-a">👉 ตอบ: Two white rabbits. (Two white rabbits appear.)</div>
+          <div class="qa-exp">💡 กระต่ายขาว 2 ตัวโผล่ออกมา</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story 6 -->
+    <div class="story-card">
+      <div class="story-header">
+        <span class="story-title">Story 6: Toby and Max at the Park 🐶</span>
+        <button class="sound-btn" onclick="speakText('Toby goes to the green park. He plays ball with his puppy, Max. Max has brown spots.')">🔊 ฟังเรื่องสั้น</button>
+      </div>
+      <div class="story-text">
+        "Toby goes to the green park. He plays ball with his puppy, Max. Max has brown spots."
+      </div>
+      <div class="qa-box">
+        <div class="qa-item">
+          <div class="qa-q">Q1: Where does Toby go?</div>
+          <div class="qa-a">👉 ตอบ: To the green park.</div>
+          <div class="qa-exp">💡 ไปที่สวนสาธารณะ</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q2: Who is Max?</div>
+          <div class="qa-a">👉 ตอบ: Max is Toby's puppy.</div>
+          <div class="qa-exp">💡 แม็กซ์คือลูกสุนัขของโทบี้</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q3: What color are the spots on Max?</div>
+          <div class="qa-a">👉 ตอบ: They are brown. (Max has brown spots.)</div>
+          <div class="qa-exp">💡 มีจุดลายสีน้ำตาล</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to action -->
+    <div style="text-align: center; margin-top: 40px;">
+      <a href="phonics_speaking_quest.html" class="nav-btn gold" style="font-size: 1.25rem; padding: 16px 36px;">
+        ⚔️ เริ่มเล่นแบบทดสอบ 90 ข้อ (Game Quest Mode) ทันที!
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9; // clear, gentle speed for kids
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert('เบราว์เซอร์ไม่รองรับ Text-to-Speech ครับ');
+      }
+    }
+  </script>
+</body>
+</html>
