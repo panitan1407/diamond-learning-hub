@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✍️ ฝึกเขียนไทย & ตรวจคำสะกดอัตโนมัติ (ครั้งที่ 1-10) ป.2 เทอม 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(135deg, #fff1f2 0%, #fefce8 100%);
+      color: #1e293b;
+      padding-bottom: 60px;
+    }
+    .header {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+      color: white; text-align: center; padding: 28px 20px;
+      box-shadow: 0 8px 20px rgba(190, 18, 60, 0.25);
+    }
+    .header h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 6px; }
+    .nav-bar { display: flex; justify-content: center; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+    .nav-btn {
+      background: rgba(255,255,255,0.2); color: white; text-decoration: none;
+      padding: 8px 16px; border-radius: 999px; font-weight: 600; border: 1px solid rgba(255,255,255,0.4);
+    }
+    .nav-btn:hover { background: white; color: #be123c; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 18px; }
+    .card {
+      background: white; border-radius: 18px; padding: 22px; margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06); border: 1px solid #fecdd3;
+    }
+    h2 { font-size: 1.35rem; color: #9f1239; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .tip-item { background: #fff1f2; border-left: 4px solid #e11d48; padding: 12px; border-radius: 10px; font-size: 0.92rem; }
+    .set-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .set-btn {
+      padding: 8px 14px; border-radius: 10px; border: 2px solid #fda4af; background: white;
+      color: #9f1239; font-weight: 600; cursor: pointer; font-family: 'Prompt', sans-serif;
+    }
+    .set-btn.active { background: #e11d48; color: white; border-color: #e11d48; }
+    .trainer-box {
+      background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 24px; text-align: center;
+    }
+    .speak-btn {
+      background: linear-gradient(135deg, #0284c7, #0369a1); color: white; border: none;
+      padding: 14px 28px; border-radius: 999px; font-size: 1.15rem; font-weight: 700;
+      cursor: pointer; font-family: 'Prompt', sans-serif; box-shadow: 0 4px 12px rgba(2,132,199,0.3);
+      margin-bottom: 18px;
+    }
+    .speak-btn:hover { transform: scale(1.04); }
+    .input-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    input[type="text"] {
+      font-family: 'Prompt', sans-serif; font-size: 1.4rem; padding: 10px 18px;
+      border-radius: 12px; border: 2px solid #cbd5e1; width: 280px; text-align: center;
+    }
+    .check-btn {
+      background: #16a34a; color: white; border: none; padding: 12px 24px; border-radius: 12px;
+      font-size: 1.1rem; font-weight: 700; cursor: pointer; font-family: 'Prompt', sans-serif;
+    }
+    .next-btn {
+      background: #f59e0b; color: #451a03; border: none; padding: 10px 22px; border-radius: 12px;
+      font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'Prompt', sans-serif; margin-top: 10px;
+    }
+    .feedback { margin-top: 14px; padding: 14px; border-radius: 12px; font-size: 1.05rem; display: none; }
+    .feedback.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; display: block; }
+    .feedback.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; display: block; }
+    .word-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .word-chip {
+      background: #fefce8; border: 1px solid #fde047; padding: 6px 12px; border-radius: 8px;
+      cursor: pointer; font-weight: 600; color: #854d0e;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>✍️ ฝึกเขียนไทย & ตรวจคำสะกดอัตโนมัติ (ครั้งที่ 1-10)</h1>
+    <p>เทคนิคจำคำเร็ว + ระบบกดฟังเสียงอ่านและพิมพ์ตรวจคำสะกดทีละตัวอักษร</p>
+    <div class="nav-bar">
+      <a href="index.html" class="nav-btn">🏠 หน้าหลัก Hub</a>
+      <a href="dictation_exam_quest.html" class="nav-btn">⚔️ ตะลุยเกมเขียนไทย (150 ข้อ)</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>🧠 3 เทคนิคช่วยจำคำเขียนไทยให้แม่นยำและรวดเร็ว</h2>
+      <div class="tips-grid">
+        <div class="tip-item"><strong>1. ดู-อ่าน-ปิด-เขียน-ตรวจ:</strong> มองคำศัพท์ 5 วินาที ➔ อ่านออกเสียง ➔ ปิดคำ ➔ เขียนลงกระดาษหรือพิมพ์ ➔ กดตรวจทันที</div>
+        <div class="tip-item"><strong>2. จับจุดหลอกตัวสะกด:</strong> สังเกตคำที่มี <strong>ตัวการันต์ (์)</strong>, <strong>ร หัน (รร)</strong>, หรือเสียง <strong>ทร = ซ</strong></div>
+        <div class="tip-item"><strong>3. ฟังเสียงแล้วพิมพ์แข่ง:</strong> กดปุ่ม 🔊 ฟังเสียงด้านล่าง แล้วลองพิมพ์โดยไม่แอบดูเฉลย!</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 เลือกชุดคำศัพท์ฝึกเขียนไทย (ครั้งที่ 1 - 10)</h2>
+      <div class="set-tabs" id="setTabs"></div>
+
+      <div class="trainer-box">
+        <div id="progressText" style="font-weight:700; color:#64748b; margin-bottom:10px;">คำที่ 1 / 10</div>
+        <button class="speak-btn" onclick="speakCurrent()">🔊 กดฟังเสียงคำศัพท์</button>
+        <div class="input-row">
+          <input type="text" id="spellInput" placeholder="พิมพ์คำที่ได้ยิน..." onkeypress="if(event.key==='Enter') checkSpelling()">
+          <button class="check-btn" onclick="checkSpelling()">✅ ตรวจคำสะกด</button>
+        </div>
+        <div id="feedbackBox" class="feedback"></div>
+        <button id="nextBtn" class="next-btn" onclick="nextWord()" style="display:none;">คำถัดไป ➡️</button>
+      </div>
+
+      <div style="margin-top:18px;">
+        <strong>📖 คลังคำศัพท์ในชุดนี้ (กดเพื่อแอบดู & ฟังเสียงทบทวน):</strong>
+        <div class="word-list" id="wordList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SETS = [{"set_id": 1, "title": "ครั้งที่ 1", "words": [{"word": "บันเทิง", "hint": "ถูกต้อง! 'บันเทิง' ใช้ บ-ั-น เป็น 1 ใน 5 คำหลักของ บัน"}, {"word": "บรรลุ", "hint": "ถูกต้อง! 'บรรลุ' ใช้ บรร (บ-ร-ร)"}, {"word": "บรรพต", "hint": "ถูกต้อง! 'บรรพต' ใช้ บรร (บ-ร-ร) และ ต เต่าสะกด"}, {"word": "บรรยากาศ", "hint": "ถูกต้อง! 'บรรยากาศ' ใช้ บรร และลงท้ายด้วย ศ ศาลา"}, {"word": "กรรไกร", "hint": "ถูกต้อง! 'กรรไกร' ใช้ ร หัน (รร) และ ไม้มลาย สระไอ + กร"}, {"word": "มีครรภ์", "hint": "ถูกต้อง! 'มีครรภ์' ใช้ ค + ร หัน + ภ การันต์"}, {"word": "กรรเชียง", "hint": "ถูกต้อง! 'กรรเชียง' ใช้ ก-ร-ร"}, {"word": "ค การันต์ (ค-์)", "hint": "ถูกต้อง! 'สวรรค์' สะกด ส-ว-ร-ร-ค-์ (มี ค การันต์)"}, {"word": "กรรโชก", "hint": "ถูกต้อง! 'กรรโชก' ใช้ ก-ร-ร และ โ-ช-ก (ก สะกด)"}, {"word": "กุญแจ", "hint": "ถูกต้อง! 'กุญแจ' ใช้ ญ สะกด (แม่กน)"}]}, {"set_id": 2, "title": "ครั้งที่ 2", "words": [{"word": "ญ หญิง", "hint": "ถูกต้อง! 'เจริญ' สะกด จ-ร-ิ-ญ (ญ สะกด)"}, {"word": "กล้าหาญ", "hint": "ถูกต้อง! 'กล้าหาญ' ใช้ ญ สะกด"}, {"word": "กตัญญู", "hint": "ถูกต้อง! 'กตัญญู' ใช้ ญ หญิง ๒ ตัว"}, {"word": "บำเพ็ญ", "hint": "ถูกต้อง! 'บำเพ็ญ' ใช้ สระเอ + พ พาน + ไม้ไต่คู้ + ญ หญิง"}, {"word": "บังเอิญ", "hint": "ถูกต้อง! 'บังเอิญ' สะกด บ-ั-ง-เ-อ-ิ-ญ"}, {"word": "ยากเข็ญ", "hint": "ถูกต้อง! 'ยากเข็ญ' ใช้ ญ หญิง สะกด"}, {"word": "สำราญ", "hint": "ถูกต้อง! 'สำราญ' ใช้ ญ สะกด"}, {"word": "จดข้อความไว้เพื่อเตือนความจำ", "hint": "บันทึก คือการจดข้อความไว้เป็นหลักฐาน"}, {"word": "น้องตั้งใจคัดลายมืออย่างบรรจง", "hint": "บรรจง หมายถึง ทำอย่างประณีตบรรจง"}, {"word": "บันลือ", "hint": "บันลือ (ดังก้อง) เป็น 1 ใน 5 คำของ บัน"}]}, {"set_id": 3, "title": "ครั้งที่ 3", "words": [{"word": "นอนหลับ", "hint": "บรรทม แปลว่า นอนหลับ"}, {"word": "มารยาท", "hint": "มรรยาท และ มารยาท คือกิริยาวาจาที่สุภาพเรียบร้อย"}, {"word": "โศกเศร้า", "hint": "หรรษา แปลว่า รื่นเริง ยินดี"}, {"word": "จำนรรจา", "hint": "จำนรรจา ใช้ ร หัน และ จ จาน"}, {"word": "ช่วงฤดูฝนที่พระสงฆ์จำพรรษาตลอด 3 เดือน", "hint": "เข้าพรรษา คือการพักอยู่ประจำวัดตลอดฤดูฝน"}, {"word": "ญ หญิง และ ณ เณร (ว-ิ-ญ-ญ-า-ณ)", "hint": "ถูกต้อง! 'วิญญาณ' ใช้ ญ ในพยางค์แรก และ ณ ในพยางค์หลัง"}, {"word": "โบราณ", "hint": "ถูกต้อง! 'โบราณ' ใช้ ณ เณร สะกด"}, {"word": "ขอบคุณ", "hint": "ถูกต้อง! 'ขอบคุณ' ใช้ ณ เณร สะกด"}, {"word": "การคูณ", "hint": "ถูกต้อง! 'การคูณ' คูณ ใช้ ณ เณร สะกด"}, {"word": "คนพาล (ล สะกด)", "hint": "ถูกต้อง! 'คนพาล' ใช้ ล ลิง สะกด"}]}, {"set_id": 4, "title": "ครั้งที่ 4", "words": [{"word": "ชลบุรี", "hint": "ถูกต้อง! 'ชลบุรี' ชล ใช้ ล ลิง สะกด"}, {"word": "น้ำตาล", "hint": "ถูกต้อง! 'น้ำตาล' ตาล ใช้ ล ลิง สะกด"}, {"word": "จลาจล", "hint": "ถูกต้อง! 'จลาจล' (ความวุ่นวาย) ใช้ ล ลิง ทั้งคู่ (อย่าสับสนกับ 'จราจร' ที่ใช้ ร)"}, {"word": "ปีขาล", "hint": "ถูกต้อง! 'ปีขาล' ใช้ ล ลิง สะกด"}, {"word": "กังวล", "hint": "ถูกต้อง! 'กังวล' ใช้ ล ลิง สะกด"}, {"word": "ศีลธรรม", "hint": "ถูกต้อง! 'ศีลธรรม' สะกด ศ-ี-ล-ธ-ร-ร-ม"}, {"word": "ร เรือ", "hint": "ถูกต้อง! 'อังคาร' คาร ใช้ ร เรือ สะกด"}, {"word": "อาคาร", "hint": "ถูกต้อง! 'อาคาร' ใช้ ร เรือ สะกด"}, {"word": "ทหาร", "hint": "ถูกต้อง! 'ทหาร' ใช้ ร เรือ สะกด"}, {"word": "ลำธาร", "hint": "ถูกต้อง! 'ลำธาร' ใช้ ล ลิง และ ธ ธง + ร เรือ"}]}, {"set_id": 5, "title": "ครั้งที่ 5", "words": [{"word": "สหกรณ์", "hint": "ถูกต้อง! 'สหกรณ์' มี ณ เณรการันต์"}, {"word": "วานร", "hint": "ถูกต้อง! 'วานร' แปลว่า ลิง สะกด ว-า-น-ร"}, {"word": "อักษร", "hint": "ถูกต้อง! 'อักษร' ใช้ ษ ฤๅษี และ ร เรือสะกด"}, {"word": "ถ่ายภาพ", "hint": "ถูกต้อง! 'ถ่ายภาพ' ใช้ ภ สำเภา และ พ พานสะกด"}, {"word": "ทำเวร", "hint": "ถูกต้อง! 'ทำเวร' เวร ใช้ ร เรือ สะกด"}, {"word": "กิน หรือ เสพ ใช้สอย", "hint": "บริโภค คือการกินหรือใช้สินค้าบริการ"}, {"word": "ประดิษฐ์ (ษ ฤๅษี + ฐ ฐานการันต์)", "hint": "ประดิษฐ์ มี ฐ ฐาน และไม้ทัณฑฆาต"}, {"word": "ขวากหนาม หรือ ความยากลำบากที่ขัดขวางความสำเร็จ", "hint": "อุปสรรค คือสิ่งขัดขวาง"}, {"word": "การเดินทางไปศึกษานอกสถานที่เพื่อหาความรู้", "hint": "ทัศนะ (ดู) + ศึกษา (เรียนรู้)"}, {"word": "แบบแผนการดำเนินชีวิต ขนบธรรมเนียมที่ดีงามของสังคม", "hint": "วัฒนธรรมคือวิถีชีวิตที่สืบทอดกันมา"}]}, {"set_id": 6, "title": "ครั้งที่ 6", "words": [{"word": "แม่กน", "hint": "ญ อยู่ในมาตราแม่กน"}, {"word": "ดูแล รักษา ปกป้อง", "hint": "บาล แปลว่า ดูแลรักษา เช่น พยาบาล ผู้ดูแลผู้ป่วย"}, {"word": "กำ", "hint": "กรรม ออกเสียง กำ (กัม)"}, {"word": "๒ ตัว (ญ และ ณ)", "hint": "สัญ (ญ) และ ญาณ (ณ)"}, {"word": "ขยะรีไซเคิล", "hint": "การแยกขยะรีไซเคิลช่วยอนุรักษ์สิ่งแวดล้อม"}]}];
+    let curSetIdx = 0;
+    let curWordIdx = 0;
+
+    function init() {
+      const tabs = document.getElementById('setTabs');
+      SETS.forEach((s, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'set-btn' + (idx === 0 ? ' active' : '');
+        btn.innerText = s.title;
+        btn.onclick = () => selectSet(idx);
+        tabs.appendChild(btn);
+      });
+      renderSet();
+    }
+
+    function selectSet(idx) {
+      curSetIdx = idx;
+      curWordIdx = 0;
+      document.querySelectorAll('.set-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      renderSet();
+    }
+
+    function renderSet() {
+      const s = SETS[curSetIdx];
+      document.getElementById('progressText').innerText = `${s.title} — คำที่ ${curWordIdx + 1} / ${s.words.length}`;
+      document.getElementById('spellInput').value = '';
+      document.getElementById('feedbackBox').className = 'feedback';
+      document.getElementById('feedbackBox').innerHTML = '';
+      document.getElementById('nextBtn').style.display = 'none';
+
+      const wl = document.getElementById('wordList');
+      wl.innerHTML = '';
+      s.words.forEach((w, i) => {
+        const chip = document.createElement('span');
+        chip.className = 'word-chip';
+        chip.innerText = `${i+1}. ${w.word}`;
+        chip.onclick = () => speakText(w.word);
+        wl.appendChild(chip);
+      });
+    }
+
+    function speakText(txt) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'th-TH';
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function speakCurrent() {
+      speakText(SETS[curSetIdx].words[curWordIdx].word);
+    }
+
+    function checkSpelling() {
+      const val = document.getElementById('spellInput').value.trim();
+      const target = SETS[curSetIdx].words[curWordIdx].word;
+      const hint = SETS[curSetIdx].words[curWordIdx].hint;
+      const fb = document.getElementById('feedbackBox');
+      if (!val) return;
+      if (val === target) {
+        fb.className = 'feedback ok';
+        fb.innerHTML = `🎉 <strong>เก่งมาก! สะกดถูกต้อง: "${target}"</strong><br><small>${hint}</small>`;
+      } else {
+        fb.className = 'feedback err';
+        fb.innerHTML = `❌ <strong>ยังไม่ถูกนะ!</strong> ที่พิมพ์: "${val}" ➔ คำที่ถูกคือ: <strong>"${target}"</strong><br><small>${hint}</small>`;
+      }
+      document.getElementById('nextBtn').style.display = 'inline-block';
+    }
+
+    function nextWord() {
+      const s = SETS[curSetIdx];
+      curWordIdx = (curWordIdx + 1) % s.words.length;
+      renderSet();
+      speakCurrent();
+    }
+
+    init();
+  </script>
+</body>
+</html>
