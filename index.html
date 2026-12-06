@@ -316,7 +316,7 @@
     <div class="hero-command-card">
       <div class="hero-avatar-box">
         <div id="portalHeroAvatar"></div>
-        <div class="hero-tag-badge">ฮีโร่ประจำตัวน้องไดมอนด์</div>
+        <div class="hero-tag-badge">เจ้าหญิงประจำตัวน้องไดมอนด์</div>
       </div>
 
       <div class="hero-details-box">
@@ -348,7 +348,7 @@
         <!-- HERO ACTION BUTTONS -->
         <div class="hero-actions">
           <button class="action-btn shop" onclick="DiamondEngine.openShopModal('hat')">
-            👑 ร้านแต่งตัวฮีโร่ & สัตว์เลี้ยง
+            👑 ร้านแต่งตัวเจ้าหญิง & สัตว์เลี้ยง
           </button>
           <button class="action-btn coupons" onclick="DiamondEngine.openShopModal('coupons')">
             🎁 แลกคูปองรางวัลชีวิตจริง (ไอติม/เกม/ของเล่น)
@@ -450,6 +450,7 @@
           </div>
         </div>
         <div class="activity-list">
+          <a href="dictation_audio_quiz.html" class="act-btn" style="background:linear-gradient(135deg,#be185d,#7e22ce);color:white;margin-bottom:8px;"><span>🔊 <strong>ฟังเสียงแล้วเลือกคำที่เขียนถูก (120 คำ 4 ตัวเลือก)</strong><br><small style="font-weight:600;opacity:0.95;">มีแค่ปุ่มลำโพง + 3 ตัวเลือกลวงที่มักเขียนผิด</small></span><span>เริ่มฟัง ➔</span></a>
           <a href="dictation_spelling_trainer.html" class="act-btn" style="background:linear-gradient(135deg,#be123c,#e11d48);color:white;margin-bottom:8px;"><span>✍️ <strong>ฝึกเขียนไทย & ตรวจคำสะกดอัตโนมัติ (ครั้งที่ 1-10)</strong><br><small style="font-weight:600;opacity:0.95;">กดฟังเสียงอ่าน + พิมพ์ตรวจคำสะกดทีละตัวอักษร + เทคนิคจำคำเร็ว</small></span><span>ฝึกสะกด ➔</span></a>
           <a href="dictation_exam_quest.html" class="act-btn btn-dict">
             <span>✍️ <strong>ตะลุยโจทย์เขียนไทย 300 คำ ครบ 100 ข้อ (5 ด่าน)</strong><br><small style="font-weight:600;opacity:0.95;">ด่าน 1: ครั้งที่ 1-6 | ด่าน 2: ครั้งที่ 7-12 | ด่าน 3: ครั้งที่ 13-18 | ด่าน 4: ครั้งที่ 19-24 | ด่าน 5: ครั้งที่ 25-30</small></span>
@@ -497,6 +498,7 @@
             <span>🦁 <strong>Unit 5: Wild Animals (160 ข้อ 8 ด่าน)</strong><br><small style="font-weight:600;opacity:0.95;">แนวข้อสอบ 5 ชุด + Hard Exam 60 ข้อ ตะลุยทุ่งซาฟารี</small></span>
             <span>ลุย Unit 5 ➔</span>
           </a>
+          <a href="english_unit6_study_guide.html" class="act-btn" style="background:linear-gradient(135deg,#86198f,#a21caf);color:white;margin-bottom:8px;"><span>📖 <strong>สรุปบทเรียน Unit 6: My Favorite Things (Study Guide)</strong><br><small style="font-weight:600;opacity:0.95;">คำศัพท์ 18 คำพร้อมเสียงอ่าน + ไวยากรณ์ Whose / mine / hers</small></span><span>เปิดอ่าน ➔</span></a>
           <a href="english_unit6_quest.html" class="act-btn" style="background:#86198f;color:white;">
             <span>🎁 <strong>Unit 6: My Favorite Things (100 ข้อ 5 ด่าน)</strong><br><small style="font-weight:600;opacity:0.95;">Whose is it?, Possessive Pronouns (mine/yours/his), Clothes</small></span>
             <span>ลุย Unit 6 ➔</span>
@@ -602,7 +604,7 @@
       if (avBox) avBox.innerHTML = DiamondEngine.renderHeroSVG(save.equipped, 130);
 
       const nameEl = document.getElementById('portalHeroName');
-      if (nameEl) nameEl.textContent = `${save.name} (อัศวินสาธิต มศว ประสานมิตร)`;
+      if (nameEl) nameEl.textContent = `${save.name} (เจ้าหญิงสาธิต มศว ประสานมิตร)`;
 
       const lvlEl = document.getElementById('portalHeroLevel');
       if (lvlEl) lvlEl.textContent = `Level ${save.level}`;

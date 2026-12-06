@@ -671,14 +671,14 @@
       <div class="hero-info-group">
         <div id="topHeroAvatar"></div>
         <div>
-          <div class="name" id="topHeroName">น้องไดมอนด์ (ฮีโร่สาธิตฯ)</div>
+          <div class="name" id="topHeroName">น้องไดมอนด์ (เจ้าหญิงสาธิตฯ)</div>
           <div class="lvl" id="topHeroLevel">Level 1 • 0 XP</div>
         </div>
       </div>
       <div class="hero-wallet-group">
         <div class="wallet-tag">🪙 <span id="topCoinsVal">100</span></div>
         <div class="wallet-tag">💎 <span id="topGemsVal">3</span></div>
-        <button onclick="DiamondEngine.openShopModal('hat')" class="shop-btn-glow">👑 แต่งตัวฮีโร่</button>
+        <button onclick="DiamondEngine.openShopModal('hat')" class="shop-btn-glow">👑 แต่งตัวเจ้าหญิง</button>
         <button onclick="DiamondEngine.openShopModal('coupons')" class="shop-btn-glow" style="background:linear-gradient(135deg, #10b981, #059669);">🎁 แลกคูปอง</button>
       </div>
     </div>
@@ -735,7 +735,7 @@
         { name: '🐉 มังกรซาฟารีไฟร์บอส', maxHp: 5, title: 'บอสใหญ่ผู้พิทักษ์ภาษาอังกฤษ' }
       ],
       'eng6': [
-        { name: '🎁 เจ้าชายของเล่นจอมซน', maxHp: 5, title: 'ผู้ครอบครองของเล่นล้ำค่า' },
+        { name: '🎁 เจ้าหญิงของเล่นจอมซน', maxHp: 5, title: 'ผู้ครอบครองของเล่นล้ำค่า' },
         { name: '🧸 ตุ๊กตาหมีเวทมนตร์', maxHp: 5, title: 'ผู้พิทักษ์ Whose is it?' },
         { name: '👗 ภูตเสื้อผ้าหลากสีสัน', maxHp: 5, title: 'จอมแปลงกาย Present Continuous' },
         { name: '👑 ราชันย์ของโปรด Buzz 2', maxHp: 5, title: 'บอสใหญ่แห่ง My Favorite Things' }
@@ -747,7 +747,7 @@
       ],
       'math': [
         { name: '🤖 ไซบอร์กสูตรคูณเอไอ', maxHp: 5, title: 'หุ่นยนต์คิดเลขเร็วแสง' },
-        { name: '🧙‍♂️ พ่อมดแห่งการหารลงตัว', maxHp: 5, title: 'ผู้ร่ายเวทมนตร์แบ่งกลุ่มเท่าๆ กัน' },
+        { name: '🧚‍♀️ พ่อมดแห่งการหารลงตัว', maxHp: 5, title: 'ผู้ร่ายเวทมนตร์แบ่งกลุ่มเท่าๆ กัน' },
         { name: '🧮 ไดโนเสาร์ตวงปริมาตร', maxHp: 5, title: 'ผู้พิทักษ์ถังลิตรและมิลลิลิตร' },
         { name: '👾 อสูรโจทย์ระคน 3 ขั้นตอน', maxHp: 5, title: 'มอนสเตอร์บวกลบคูณหารระคน' },
         { name: '👑 ราชันย์แผนภูมิรูปภาพ', maxHp: 5, title: 'บอสใหญ่ผู้ครอบครองตารางสถิติ' }
@@ -775,7 +775,7 @@
       'dictation': [
         { name: '📖 พจนานุกรมทองคำสาธิต', maxHp: 5, title: 'ผู้พิทักษ์ 300 คำศัพท์ทางการ' },
         { name: '🦉 นกฮูกจับผิดคำเขียนผิด', maxHp: 5, title: 'จอมมองทะลุคำสะกดผิด' },
-        { name: '✍️ อัศวินดินสอเพชร', maxHp: 5, title: 'ผู้สะกดคำถูกต้อง 100%' },
+        { name: '✍️ เจ้าหญิงดินสอเพชร', maxHp: 5, title: 'ผู้สะกดคำถูกต้อง 100%' },
         { name: '👑 ปราชญ์เขียนไทย ป.2/4', maxHp: 5, title: 'บอสใหญ่แห่งการเขียนไทย' }
       ],
       'agri': [
@@ -819,7 +819,7 @@
       if (topAvatar) topAvatar.innerHTML = DiamondEngine.renderHeroSVG(save.equipped, 46);
 
       const topName = document.getElementById('topHeroName');
-      if (topName) topName.textContent = `${save.name} (ฮีโร่สาธิตฯ)`;
+      if (topName) topName.textContent = `${save.name} (เจ้าหญิงสาธิตฯ)`;
 
       const topLvl = document.getElementById('topHeroLevel');
       if (topLvl) topLvl.textContent = `Level ${save.level} • ${save.xp} / ${save.level * 100} XP`;
@@ -897,7 +897,7 @@
           </div>
           <div style="display:flex;flex-direction:column;gap:10px;">
             <button onclick="document.getElementById('bossVictoryModal').remove(); DiamondEngine.openShopModal('hat');" class="shop-btn-glow" style="padding:14px;font-size:1.05rem;justify-content:center;">
-              👑 ไปร้านแต่งตัวฮีโร่ทันที (มีเหรียญใหม่แล้ว!)
+              👑 ไปร้านแต่งตัวเจ้าหญิงทันที (มีเหรียญใหม่แล้ว!)
             </button>
             <button onclick="document.getElementById('bossVictoryModal').remove(); nextQuestion();" class="nav-btn" style="background:#3b82f6;color:white;padding:12px;font-size:1rem;justify-content:center;cursor:pointer;">
               ⚔️ ลุยข้อต่อไป ท้าทายบอสตัวถัดไป ➔
@@ -1264,7 +1264,7 @@
           setTimeout(() => {
             if (window.DiamondEngine) {
               DiamondEngine.playSound('levelup');
-              DiamondEngine.showToast('🧪 คุณพ่อคุณแม่ส่งยาวิเศษมาช่วยฮีโร่ฟื้นพลัง! กลับมามี 3 หัวใจเต็มแล้ว สู้ต่อนะน้องไดมอนด์!');
+              DiamondEngine.showToast('🧪 คุณพ่อคุณแม่ส่งยาวิเศษมาช่วยเจ้าหญิงฟื้นพลัง! กลับมามี 3 หัวใจเต็มแล้ว สู้ต่อนะน้องไดมอนด์!');
             }
             heroHearts = 3;
             renderHeroBattleDisplay();
@@ -1278,6 +1278,9 @@
     }
 
     function nextQuestion() {
+      /* AUTO_SCROLL_NEXT */
+      const qBox = document.getElementById('questionCard') || document.querySelector('.quiz-container');
+      if (qBox) qBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (currentQIdx + 1 < activeQuestions.length) {
         currentQIdx++;
         saveCurrentQuestProgress();
@@ -1443,7 +1446,7 @@
           <!-- QUICK ACTION BUTTONS -->
           <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:24px;">
             <button onclick="DiamondEngine.openShopModal('hat')" class="shop-btn-glow" style="padding:12px 22px;font-size:1.05rem;">
-              👑 นำเหรียญไปช้อปปิ้งของแต่งตัวฮีโร่!
+              👑 นำเหรียญไปช้อปปิ้งของแต่งตัวเจ้าหญิง!
             </button>
             <button onclick="DiamondEngine.openShopModal('coupons')" class="shop-btn-glow" style="background:linear-gradient(135deg, #10b981, #059669);padding:12px 22px;font-size:1.05rem;">
               🎁 แลกคูปองรางวัลชีวิตจริงกับพ่อแม่
