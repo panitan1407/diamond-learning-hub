@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎈 เกมลูกโป่งคำศัพท์ลอยฟ้า (ภาษาไทย ป.2 ครั้งที่ 1-10 + หนังสือเรียน)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 60%, #e0f2fe 100%);
+      height: 100vh; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .top-bar {
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+      padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1); z-index: 50; flex-wrap: wrap; gap: 8px;
+    }
+    .title-area { font-weight: 800; color: #0369a1; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+    .stats-area { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 0.95rem; }
+    .pill { background: #f0f9ff; border: 2px solid #7dd3fc; padding: 4px 12px; border-radius: 999px; color: #0369a1; }
+    .pill.pink { background: #fdf2f8; border-color: #f9a8d4; color: #be185d; }
+    .btn-sm {
+      background: #0284c7; color: white; border: none; padding: 6px 14px; border-radius: 999px;
+      font-weight: 700; cursor: pointer; font-family: 'Prompt', sans-serif; text-decoration: none; font-size: 0.9rem;
+    }
+    .sky-stage {
+      position: relative; flex: 1; width: 100%; overflow: hidden;
+    }
+    .balloon {
+      position: absolute; bottom: -120px; padding: 14px 22px; border-radius: 50px;
+      font-size: 1.45rem; font-weight: 800; color: #0f172a; cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.16), inset 0 -6px 12px rgba(0,0,0,0.08);
+      border: 3px solid rgba(255,255,255,0.85);
+      display: flex; align-items: center; gap: 6px;
+      transition: transform 0.12s;
+      z-index: 10;
+    }
+    .balloon:hover { transform: scale(1.08); }
+    .balloon::after {
+      content: '🧵'; position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%);
+      font-size: 1.1rem; pointer-events: none;
+    }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.9); color: white; padding: 12px 24px; border-radius: 999px;
+      font-size: 1.1rem; font-weight: 700; z-index: 100; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .princess-cheer {
+      position: fixed; bottom: 12px; left: 16px; background: rgba(255,255,255,0.9);
+      padding: 8px 16px; border-radius: 16px; font-weight: 700; color: #be185d;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 40; font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="title-area">🎈 เกมลูกโป่งคำศัพท์ลอยฟ้า: จิ้มเฉพาะคำที่เขียน <u>ถูกต้อง</u>!</div>
+    <div class="stats-area">
+      <span class="pill" id="collectedPill">เก็บครบ: 0 / 120 คำ</span>
+      <span class="pill pink" id="scorePill">คะแนน: 0 ⭐</span>
+      <select id="speedSel" class="pill" style="cursor:pointer;">
+        <option value="0.9">🐢 ช้า</option>
+        <option value="1.4" selected>🐇 ปานกลาง</option>
+        <option value="2.1">🚀 เร็ว</option>
+      </select>
+      <a href="index.html" class="btn-sm">🏠 หน้าหลัก</a>
+    </div>
+  </div>
+
+  <div class="sky-stage" id="skyStage"></div>
+  <div class="princess-cheer" id="cheerBox">👸 เจ้าหญิงไดมอนด์: "ช่วยกันจิ้มลูกโป่งคำที่สะกดถูกนะ!"</div>
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const PAIRS = [{"good": "บันเทิง", "bad": "บรรเทิง"}, {"good": "บรรลุ", "bad": "บันลุ"}, {"good": "บรรพต", "bad": "บันพต"}, {"good": "บรรยากาศ", "bad": "บันยากาศ"}, {"good": "กรรไกร", "bad": "กรไกร"}, {"good": "มีครรภ์", "bad": "มีครภ์"}, {"good": "กรรเชียง", "bad": "กรเชียง"}, {"good": "ค การันต์ (ค-์)", "bad": "ค การันต (ค-์)"}, {"good": "กรรโชก", "bad": "กรโชก"}, {"good": "กุญแจ", "bad": "กุยแจ"}, {"good": "ญ หญิง", "bad": "ย หญิง"}, {"good": "กล้าหาญ", "bad": "กล้าหาย"}, {"good": "กตัญญู", "bad": "กตัยญู"}, {"good": "บำเพ็ญ", "bad": "บำเพ็ย"}, {"good": "บังเอิญ", "bad": "บังเอิย"}, {"good": "ยากเข็ญ", "bad": "ยากเข็ย"}, {"good": "สำราญ", "bad": "ศำราญ"}, {"good": "จดข้อความไว้เพื่อเตือนความจำ", "bad": "การกระโดด"}, {"good": "น้องตั้งใจคัดลายมืออย่างบรรจง", "bad": "น้องปีนบรรจง"}, {"good": "บันลือ", "bad": "บรรลือ"}, {"good": "นอนหลับ", "bad": "รับประทานอาหาร"}, {"good": "มารยาท", "bad": "มรรคา"}, {"good": "โศกเศร้า", "bad": "รื่นเริง"}, {"good": "จำนรรจา", "bad": "จำนันจา"}, {"good": "ช่วงฤดูฝนที่พระสงฆ์จำพรรษาตลอด 3 เดือน", "bad": "ชื่อฤดูหนาว"}, {"good": "ญ หญิง และ ณ เณร (ว-ิ-ญ-ญ-า-ณ)", "bad": "ย หญิง และ ณ เณร (ว-ิ-ญ-ญ-า-ณ)"}, {"good": "โบราณ", "bad": "โบราน"}, {"good": "ขอบคุณ", "bad": "ขอบคุน"}, {"good": "การคูณ", "bad": "การคูน"}, {"good": "คนพาล (ล สะกด)", "bad": "คนพาล (ล ศะกด)"}, {"good": "ชลบุรี", "bad": "ชลบุรี์"}, {"good": "น้ำตาล", "bad": "น้ำตาล์"}, {"good": "จลาจล", "bad": "จลาจล์"}, {"good": "ปีขาล", "bad": "ปีขาล์"}, {"good": "กังวล", "bad": "กังวล์"}, {"good": "ศีลธรรม", "bad": "ศีลธรม"}, {"good": "ร เรือ", "bad": "ร เรือ์"}, {"good": "อาคาร", "bad": "อาคาร์"}, {"good": "ทหาร", "bad": "ทหาร์"}, {"good": "ลำธาร", "bad": "ลำทาร"}, {"good": "สหกรณ์", "bad": "ศหกรณ์"}, {"good": "วานร", "bad": "วานร์"}, {"good": "อักษร", "bad": "อักสร"}, {"good": "ถ่ายภาพ", "bad": "ถ่ายพาพ"}, {"good": "ทำเวร", "bad": "ทำเวร์"}, {"good": "กิน หรือ เสพ ใช้สอย", "bad": "วิ่ง"}, {"good": "ประดิษฐ์ (ษ ฤๅษี + ฐ ฐานการันต์)", "bad": "ประดิษ"}, {"good": "ขวากหนาม หรือ ความยากลำบากที่ขัดขวางความสำเร็จ", "bad": "ความสุขสบาย"}, {"good": "การเดินทางไปศึกษานอกสถานที่เพื่อหาความรู้", "bad": "การนอนอยู่บ้าน"}, {"good": "แบบแผนการดำเนินชีวิต ขนบธรรมเนียมที่ดีงามของสังคม", "bad": "การทะเลาะกัน"}, {"good": "แม่กน", "bad": "แม่กม"}, {"good": "ดูแล รักษา ปกป้อง", "bad": "ทำร้าย"}, {"good": "กำ", "bad": "กาน"}, {"good": "๒ ตัว (ญ และ ณ)", "bad": "๑ ตัว"}, {"good": "ขยะรีไซเคิล", "bad": "อาหาร"}, {"good": "อุปสรรค", "bad": "อุปสรค"}, {"good": "พากเพียร", "bad": "พากเพียร์"}, {"good": "โทรทัศน์", "bad": "โซทัศน์"}, {"good": "ประมุข", "bad": "ประมุข์"}, {"good": "บริจาค", "bad": "บริจาค์"}, {"good": "อุปโภคบริโภค", "bad": "อุปโพคบริโภค"}, {"good": "ประโยค", "bad": "ประโยค์"}, {"good": "เครื่องจักร", "bad": "เครื่องจักร์"}, {"good": "ค ควาย", "bad": "ค ควาย์"}, {"good": "ขจัด", "bad": "ขจัด์"}, {"good": "ถาวร", "bad": "ถาวร์"}, {"good": "รสชาติ", "bad": "รศชาติ"}, {"good": "รัชกาล", "bad": "รัชกาล์"}, {"good": "ราชการ", "bad": "ราชการ์"}, {"good": "พัฒนา", "bad": "พัฒนา์"}, {"good": "วันพุธ", "bad": "วันพุท"}, {"good": "พุทธ", "bad": "พุทท"}, {"good": "ขอโทษ", "bad": "ขอโทส"}, {"good": "ครุฑ", "bad": "ครุฑ์"}, {"good": "ปรากฏ", "bad": "ปรากต"}, {"good": "เศรษฐี (ศ ศาลา, ร เรือ, ษ ฤๅษี, ถ ถุง)", "bad": "เสดถี"}, {"good": "แปลกประหลาด น่าพิศวง มหัศจรรย์", "bad": "น่าเบื่อ"}, {"good": "๑๐๐ ปี (100 ปี)", "bad": "๑๐ ปี"}, {"good": "๑๐ ปี (10 ปี)", "bad": "๑๐๐ ปี"}, {"good": "สา-ทา-ระ-นะ-สุก", "bad": "สา-ทา-รัน-สุก"}, {"good": "ย ยักษ์ การันต์ (ย์)", "bad": "ร เรือ การันต์"}, {"good": "ภาพทิวทัศน์ธรรมชาติที่สวยงามน่าดู", "bad": "ภาพวาดลายเส้น"}, {"good": "น หนู การันต์ (น์)", "bad": "ย ยักษ์ การันต์"}, {"good": "ณ เณร การันต์ (ณ์)", "bad": "น หนู การันต์"}, {"good": "อุดมสมบูรณ์", "bad": "แห้งแล้ง"}, {"good": "สุจริต", "bad": "ศุจริต"}, {"good": "สังเกต (ไม่มีสระอุ)", "bad": "ศังเกต (ไม่มีสระอุ)"}, {"good": "ประเทศ", "bad": "ประเทส"}, {"good": "สัมผัส", "bad": "ศัมผัส"}, {"good": "พิเศษ", "bad": "พิเสษ"}, {"good": "อัศจรรย์", "bad": "อัศจรย์"}, {"good": "ผลิต", "bad": "ผลิต์"}, {"good": "กิโลเมตร", "bad": "กิโลเมตร์"}, {"good": "มนุษย์", "bad": "มนุสย์"}, {"good": "บาตร (ตักบาตร)", "bad": "บาตร (ตักบาตร)์"}, {"good": "เนตร", "bad": "เนตร์"}, {"good": "ปฏิบัติ", "bad": "ปติบัติ"}, {"good": "อุบัติเหตุ", "bad": "อุบัติเหตุ์"}, {"good": "เหตุการณ์", "bad": "เหตุการน"}, {"good": "มงกุฎ (ฎ ชฎา)", "bad": "มงกุด (ฎ ชฎา)"}, {"good": "กฎหมาย (ฎ ชฎา)", "bad": "กดหมาย (ฎ ชฎา)"}, {"good": "โฆษณา", "bad": "โฆสณา"}, {"good": "เกียรติยศ", "bad": "เกียรติยส"}, {"good": "สำเร็จ", "bad": "ศำเร็จ"}, {"good": "สมบูรณ์", "bad": "ศมบูรณ์"}, {"good": "๒ ตัว (กตัญญู)", "bad": "๑ ตัว"}, {"good": "การตอบแทนบุญคุณผู้มีพระคุณ", "bad": "การลืมบุญคุณ"}, {"good": "ฏ ปฏัก (มี 2 หยัก)", "bad": "ฎ ชฎา (มี 1 หยัก)"}, {"good": "ฎ ชฎา (มี 1 หยัก)", "bad": "ฏ ปฏัก (มี 2 หยัก)"}, {"good": "ไม่มีสระอิ (อนุญาต สะกด อ-น-ุ-ญ-า-ต)", "bad": "มีสระอิ (ญาต)"}, {"good": "มีสระอิ (ญ-า-ต-ิ)", "bad": "ไม่มีสระอิ"}, {"good": "ส เสือ", "bad": "ศ ศาลา"}, {"good": "ศ ศาลา", "bad": "ส เสือ"}, {"good": "ษ ฤๅษี", "bad": "ศ ศาลา"}, {"good": "มงกุฎ (ฎ ชฎา) และ ปรากฏ (ฏ ปฏัก)", "bad": "มงกุด (ฎ ชฎา) และ ปรากฏ (ฏ ปฏัก)"}, {"good": "ราชการ / รัชกาล", "bad": "ราชการ / รัชกาล์"}, {"good": "จราจร / จลาจล", "bad": "จราจร / จลาจล์"}, {"good": "วันศุกร์ (ร การันต์) และ วันเสาร์ (ห การันต์)", "bad": "วันสุกร์ (ร การันต์) และ วันเสาร์ (ห การันต์)"}, {"good": "ย การันต์ (ย-์)", "bad": "ย การันต (ย-์)"}, {"good": "อารมณ์", "bad": "อารมน"}];
+    const COLORS = ['#fef08a', '#fbcfe8', '#bbf7d0', '#ddd6fe', '#fed7aa', '#a5f3fc'];
+    const stage = document.getElementById('skyStage');
+    let collected = new Set();
+    let score = 0;
+    let activeBalloons = [];
+
+    function playTone(ok) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.type = ok ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(ok ? 660 : 220, ctx.currentTime);
+        if (ok) osc.frequency.exponentialRampToValueAtTime(990, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.22);
+        osc.start(); osc.stop(ctx.currentTime + 0.22);
+      } catch(e) {}
+    }
+
+    function showToast(msg, bg) {
+      const t = document.getElementById('toastBox');
+      t.innerText = msg;
+      t.style.background = bg;
+      t.style.display = 'block';
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.style.display = 'none', 1800);
+    }
+
+    function spawnBalloon() {
+      if (collected.size >= PAIRS.length) {
+        document.getElementById('cheerBox').innerText = '🎉 ยินดีด้วยเจ้าหญิงไดมอนด์! เก็บคำศัพท์ครบทั้งหมดแล้ว!';
+        return;
+      }
+      const remaining = PAIRS.filter(p => !collected.has(p.good));
+      const pair = remaining[Math.floor(Math.random() * remaining.length)];
+      const isGood = Math.random() < 0.55;
+      const text = isGood ? pair.good : pair.bad;
+
+      const el = document.createElement('div');
+      el.className = 'balloon';
+      el.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+      el.style.left = (8 + Math.random() * 76) + '%';
+      el.innerText = text;
+
+      const bObj = { el, y: -90, speed: parseFloat(document.getElementById('speedSel').value) + Math.random() * 0.5 };
+      el.onclick = () => {
+        if (isGood) {
+          playTone(true);
+          score += 10;
+          collected.add(pair.good);
+          document.getElementById('scorePill').innerText = `คะแนน: ${score} ⭐`;
+          document.getElementById('collectedPill').innerText = `เก็บครบ: ${collected.size} / ${PAIRS.length} คำ`;
+          showToast(`✨ เก่งมาก! "${pair.good}" สะกดถูกต้อง (+10)`, '#15803d');
+        } else {
+          playTone(false);
+          score = Math.max(0, score - 5);
+          document.getElementById('scorePill').innerText = `คะแนน: ${score} ⭐`;
+          showToast(`❌ อุ๊ย! "${text}" คำหลอกนะ ที่ถูกคือ "${pair.good}"`, '#be123c');
+        }
+        el.remove();
+        activeBalloons = activeBalloons.filter(b => b !== bObj);
+      };
+
+      stage.appendChild(el);
+      activeBalloons.push(bObj);
+    }
+
+    function loop() {
+      const h = stage.clientHeight;
+      for (let i = activeBalloons.length - 1; i >= 0; i--) {
+        const b = activeBalloons[i];
+        b.y += b.speed;
+        b.el.style.bottom = b.y + 'px';
+        if (b.y > h + 140) {
+          b.el.remove();
+          activeBalloons.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+
+    setInterval(spawnBalloon, 1300);
+    spawnBalloon();
+    loop();
+  </script>
+</body>
+</html>
