@@ -31,6 +31,8 @@
     'hat_crown_silver': { id: 'hat_crown_silver', slot: 'hat', rarity: 'epic', name: 'มงกุฎเงินแห่งปัญญา', price: 220, gems: 2, desc: 'มงกุฎเงินประดับพลอยไพลินสีน้ำเงิน' },
     'hat_crown_gold': { id: 'hat_crown_gold', slot: 'hat', rarity: 'legendary', name: 'มงกุฎทองคำราชันย์', price: 400, gems: 5, desc: 'มงกุฎทองคำแท้ประดับทับทิมสีแดงสด' },
     'hat_crown_diamond': { id: 'hat_crown_diamond', slot: 'hat', rarity: 'legendary', name: 'มงกุฎเพชรเจิดจรัส', price: 650, gems: 12, desc: 'มงกุฎเพชรประกายสายรุ้งสำหรับน้องไดมอนด์!' },
+    'hat_cosmic_tiara': { id: 'hat_cosmic_tiara', slot: 'hat', rarity: 'legendary', name: '👑 มงกุฎเทพธิดาแห่งจักรวาล (God-Tier)', price: 3500, gems: 25, desc: 'มงกุฎแสงดาวเหนือ 7 สี เปล่งออร่าเทพธิดาระดับตำนาน!' },
+    'hat_eternity_diamond': { id: 'hat_eternity_diamond', slot: 'hat', rarity: 'legendary', name: '💎 มงกุฎเพชรนิรันดร์แห่งปัญญา (Supreme)', price: 12000, gems: 80, desc: 'สุดยอดมงกุฎระดับเทพเจ้า สำหรับเจ้าหญิงไดมอนด์ผู้พิชิต 1,000+ ข้อ!' },
 
     // SUITS & EXTRAVAGANT PRINCESS GOWNS
     'suit_student': { id: 'suit_student', slot: 'suit', rarity: 'common', name: 'ชุดนักเรียนสาธิตฯ', price: 0, gems: 0, desc: 'ชุดนักเรียนสุดเรียบร้อยพร้อมสอบ' },
@@ -43,6 +45,9 @@
     'suit_royal': { id: 'suit_royal', slot: 'suit', rarity: 'epic', name: 'ชุดคลุมราชวงศ์สีม่วงทอง', price: 200, gems: 2, desc: 'ชุดคลุมกำมะหยี่สีม่วงเข้มขลิบดิ้นทองคำ' },
     'suit_armor': { id: 'suit_armor', slot: 'suit', rarity: 'epic', name: 'เกราะเหล็กอัศวินพาลาดิน', price: 280, gems: 3, desc: 'เกราะเหล็กกล้าเงาวับป้องกันข้อผิดพลาด' },
     'suit_space': { id: 'suit_space', slot: 'suit', rarity: 'legendary', name: 'ชุดอวกาศไฮเทคล้ำยุค', price: 500, gems: 7, desc: 'ชุดนักบินอวกาศมีออกซิเจนแห่งความฉลาด' },
+    'suit_goddess_dawn': { id: 'suit_goddess_dawn', slot: 'suit', rarity: 'legendary', name: '👗 ชุดมหาเทพีแห่งแสงอรุณ (God-Tier)', price: 5000, gems: 35, desc: 'ชุดราตรีทอจากแสงอาทิตย์และปีกนางฟ้าเรืองแสง สวยระดับตำนาน!' },
+    'suit_unicorn_gold': { id: 'suit_unicorn_gold', slot: 'suit', rarity: 'legendary', name: '🦄 ชุดเจ้าหญิงยูนิคอร์นทองคำ (Mythic)', price: 7500, gems: 50, desc: 'ชุดเกราะคริสตัลยูนิคอร์นสีชมพู-ทอง เปล่งประกายสายรุ้ง!' },
+    'suit_surprise_box': { id: 'suit_surprise_box', slot: 'suit', rarity: 'legendary', name: '🎁 กล่องสุ่มเซอร์ไพรส์จากคุณพ่อคุณแม่ (Real-Life Reward!)', price: 10000, gems: 60, desc: 'แลกกล่องเซอร์ไพรส์พิเศษในชีวิตจริงจากคุณพ่อคุณแม่! แคปหน้าจอไปรับรางวัลได้เลย!' },
 
     // WEAPONS & WANDS
     'wp_pencil': { id: 'wp_pencil', slot: 'weapon', rarity: 'common', name: 'ดินสอ 2B มหัศจรรย์', price: 0, gems: 0, desc: 'ฝนคำตอบถูกทุกข้อแบบไม่หัก' },
